@@ -1,0 +1,9 @@
+{%- comment -%} Fecha en castellano. Uso: include fecha.html d=page.date  (añade corto=true para "29 DIC 2026") {%- endcomment -%}
+{%- assign fecha_meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign fecha_i = include.d | date: "%-m" | minus: 1 -%}
+{%- assign fecha_mes = fecha_meses[fecha_i] -%}
+{%- if include.corto -%}
+{{ include.d | date: "%d" }} {{ fecha_mes | slice: 0, 3 | upcase }} {{ include.d | date: "%Y" }}
+{%- else -%}
+{{ include.d | date: "%d" }} de {{ fecha_mes }} de {{ include.d | date: "%Y" }}
+{%- endif -%}

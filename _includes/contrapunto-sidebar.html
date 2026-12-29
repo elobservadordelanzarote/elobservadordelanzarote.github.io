@@ -22,7 +22,7 @@
         <div class="side-feature-body">
           {{ featured.content }}
         </div>
-        <span class="side-feature-date mono">{{ featured.date | date: "%d %b %Y" | upcase }}</span>
+        <span class="side-feature-date mono">{% include fecha.html d=featured.date corto=true %}</span>
       </div>
     {% else %}
       {% assign rest = items %}
