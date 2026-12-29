@@ -35,7 +35,7 @@ layout: default
 
         <h1 class="headline">{{ page.title }}</h1>
         <p class="byline">
-          Publicado el {{ page.date | date: "%d de %B de %Y" }} · Ayuntamiento de {{ page.ayuntamiento }}
+          Publicado el {% include fecha.html d=page.date %} · Ayuntamiento de {{ page.ayuntamiento }}
         </p>
 
         {% if page.cita_alcalde %}
@@ -46,7 +46,7 @@ layout: default
         <div class="atribucion">
           <span>
             Fuente: {{ page.medio_fuente_alcalde }}
-            {% if page.fecha_fuente_alcalde %} · {{ page.fecha_fuente_alcalde | date: "%d de %B de %Y" }}{% endif %}
+            {% if page.fecha_fuente_alcalde %} · {% include fecha.html d=page.fecha_fuente_alcalde %}{% endif %}
             {% if page.enlace_fuente_alcalde %} · <a href="{{ page.enlace_fuente_alcalde }}" target="_blank" rel="noopener">Ver artículo original ↗</a>{% endif %}
           </span>
         </div>
@@ -60,7 +60,7 @@ layout: default
         <div class="atribucion">
           <span>
             Fuente: {{ page.medio_fuente_ciudadana }}
-            {% if page.fecha_fuente_ciudadana %} · {{ page.fecha_fuente_ciudadana | date: "%d de %B de %Y" }}{% endif %}
+            {% if page.fecha_fuente_ciudadana %} · {% include fecha.html d=page.fecha_fuente_ciudadana %}{% endif %}
             {% if page.enlace_fuente_ciudadana %} · <a href="{{ page.enlace_fuente_ciudadana }}" target="_blank" rel="noopener">Ver artículo original ↗</a>{% endif %}
           </span>
         </div>

@@ -52,7 +52,7 @@ layout: default
 
       <h1 class="headline">{{ page.title }}</h1>
       <p class="byline">
-        Publicado el {{ page.date | date: "%d de %B de %Y" }} ·
+        Publicado el {% include fecha.html d=page.date %} ·
         Ayuntamiento de {{ page.ayuntamiento }} · {{ page.tema }}
       </p>
 
@@ -63,7 +63,7 @@ layout: default
       <div class="atribucion">
         <span>
           Fuente: {{ page.medio_fuente }}
-          {% if page.fecha_fuente %} · {{ page.fecha_fuente | date: "%d de %B de %Y" }}{% endif %}
+          {% if page.fecha_fuente %} · {% include fecha.html d=page.fecha_fuente %}{% endif %}
           {% if page.enlace_fuente %} · <a href="{{ page.enlace_fuente }}" target="_blank" rel="noopener">Ver artículo original ↗</a>{% endif %}
         </span>
       </div>

@@ -8,7 +8,7 @@ layout: default
 </a>
 <div class="edition-strip">
 <span>Lanzarote</span>
-{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{% assign mes_i = site.time | date: "%-m" | minus: 1 %}<span class="mono">Actualizado: {{ site.time | date: "%d" }} de {{ meses[mes_i] }} de {{ site.time | date: "%Y" }}</span>
+<span class="mono">Actualizado: {% include fecha.html d=site.time %}</span>
 </div>
 </header>
 </div>
@@ -50,7 +50,7 @@ Fotografía ilustrativa<br>{{ lead.foto_descripcion | default: lead.ayuntamiento
 {% if lead.dek %}<p class="dek">{{ lead.dek }}</p>{% endif %}
 {% if lead.cita %}<blockquote>{{ lead.cita }}</blockquote>{% endif %}
 <div class="meta-row">
-<span class="mono" style="color:var(--muted);">{{ lead.date | date: "%d %b %Y" | upcase }}</span>
+<span class="mono" style="color:var(--muted);">{% include fecha.html d=lead.date corto=true %}</span>
 <span class="read-more">Leer ficha completa →</span>
 </div>
 </div>
@@ -79,7 +79,7 @@ Fotografía ilustrativa<br>{{ ficha.foto_descripcion | default: ficha.ayuntamien
 <p class="kicker {{ kclass2 }}">{{ ficha.ayuntamiento }} <span class="topic">· {{ ficha.tema }}</span></p>
 <h3>{{ ficha.title }}</h3>
 {% if ficha.dek %}<p class="dek">{{ ficha.dek }}</p>{% endif %}
-<span class="date mono">{{ ficha.date | date: "%d %b %Y" | upcase }}</span>
+<span class="date mono">{% include fecha.html d=ficha.date corto=true %}</span>
 </div>
 </a>
 {% endfor %}
