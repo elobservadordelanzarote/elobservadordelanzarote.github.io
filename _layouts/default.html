@@ -64,15 +64,24 @@
 </head>
 <body>
 
-<div class="sticky-bar">
-<a class="wrap sticky-bar-inner" href="{{ '/' | relative_url }}" title="{{ site.title }} · Volver a portada">
-<span class="tagline">{{ site.tagline | default: site.title }}</span>
-</a>
-<nav class="section-nav" aria-label="Secciones del periódico">
-<a href="{{ '/' | relative_url }}" class="section-nav-link">Noticias</a>
-<a href="{{ '/opinion/' | relative_url }}" class="section-nav-link">Opinión</a>
-</nav>
+<header class="masthead">
+<div class="masthead-inner">
+<div class="edition-strip">
+<span>Lanzarote</span>
+<span>Actualizado: {% include fecha.html d=site.time %}</span>
 </div>
+<a class="home-link" href="{{ '/' | relative_url }}" title="{{ site.title }} · Volver a portada">
+{% if page.url == "/" %}<h1 class="brand">{{ site.title }}</h1>{% else %}<p class="brand">{{ site.title }}</p>{% endif %}
+</a>
+<p class="tagline">{{ site.tagline }}</p>
+</div>
+</header>
+{% assign es_opinion = false %}
+{% if page.url contains "/opinion" or page.url contains "/columnas/" or page.url contains "/contrapunto/" %}{% assign es_opinion = true %}{% endif %}
+<nav class="section-nav" aria-label="Secciones del periódico">
+<a href="{{ '/' | relative_url }}" class="section-nav-link{% unless es_opinion %} active{% endunless %}">Noticias</a>
+<a href="{{ '/opinion/' | relative_url }}" class="section-nav-link{% if es_opinion %} active{% endif %}">Opinión</a>
+</nav>
 
 {{ content }}
 

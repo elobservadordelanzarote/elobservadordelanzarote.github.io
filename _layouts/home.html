@@ -1,18 +1,6 @@
 ---
 layout: default
 ---
-<div class="wrap">
-<header class="masthead">
-<a class="home-link" href="{{ '/' | relative_url }}">
-<h1>{{ site.title }}</h1>
-</a>
-<div class="edition-strip">
-<span>Lanzarote</span>
-<span class="mono">Actualizado: {% include fecha.html d=site.time %}</span>
-</div>
-</header>
-</div>
-
 <div class="wrap page-columns">
 <div class="main-col">
 {% assign fichas = site.fichas | sort: "date" | reverse %}
