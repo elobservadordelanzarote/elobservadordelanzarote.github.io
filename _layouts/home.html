@@ -8,7 +8,7 @@ layout: default
 </a>
 <div class="edition-strip">
 <span>Lanzarote</span>
-<span class="mono">Actualizado: {{ site.time | date: "%d de %B de %Y" }}</span>
+{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{% assign mes_i = site.time | date: "%-m" | minus: 1 %}<span class="mono">Actualizado: {{ site.time | date: "%d" }} de {{ meses[mes_i] }} de {{ site.time | date: "%Y" }}</span>
 </div>
 </header>
 </div>
