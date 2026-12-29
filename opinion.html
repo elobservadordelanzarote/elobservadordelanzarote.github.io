@@ -25,7 +25,6 @@ permalink: /opinion/
 <div class="card-body">
 <p class="kicker {{ kclass }}">{{ item.ayuntamiento }} <span class="topic">· Contrapunto</span></p>
 <h3>{{ item.title }}</h3>
-<p class="dek">{{ item.excerpt | strip_html | truncatewords: 32 }}</p>
 <span class="date mono">{% include fecha.html d=item.date corto=true %}</span>
 </div>
 </a>
@@ -46,7 +45,6 @@ permalink: /opinion/
 <div class="card-body">
 <p class="kicker otro">El Observador <span class="topic">· Columna</span></p>
 <h3>{{ item.title }}</h3>
-<p class="dek">{{ item.dek | default: item.excerpt | strip_html | truncatewords: 32 }}</p>
 <span class="date mono">{% include fecha.html d=item.date corto=true %}</span>
 </div>
 </a>
