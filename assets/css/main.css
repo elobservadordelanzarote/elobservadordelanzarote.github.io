@@ -318,6 +318,7 @@ figure.photo-placeholder { margin: 0; position: relative; }
 .lead-card .source-line { font-size: 0.72rem; color: var(--muted); }
 .lead-card .meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.76rem; }
 .lead-card .read-more { color: var(--accent); font-weight: 700; }
+.card .read-more { color: var(--accent); font-weight: 700; font-size: 0.8rem; }
 @media (min-width: 640px) {
   .lead-card .lead-grid { grid-template-columns: 1.05fr 1fr; align-items: stretch; }
   .lead-card .photo-box { aspect-ratio: auto; height: 100%; }
