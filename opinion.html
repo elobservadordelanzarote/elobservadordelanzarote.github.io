@@ -3,19 +3,14 @@ layout: default
 title: Opinión
 permalink: /opinion/
 ---
-<div class="wrap">
-<header class="masthead" style="padding-block:30px 0;">
-<a class="home-link" href="{{ '/' | relative_url }}">
-<h1 style="font-size:clamp(1.8rem,6.5vw,2.6rem);">Opinión</h1>
-</a>
-<div class="edition-strip">
-<span>Contrapunto</span>
-<span class="mono">Columnas de alcaldes y reacción ciudadana ya publicadas</span>
-</div>
+<div class="wrap opinion">
+<header class="seccion">
+<h1>Opinión</h1>
+<p><strong>Contrapunto</strong> · Columnas de alcaldes y reacción ciudadana ya publicadas</p>
 </header>
 </div>
 
-<div class="wrap">
+<div class="wrap opinion">
 <section class="feed-section">
 {% assign items = site.contrapunto | sort: "date" | reverse %}
 {% if items.size == 0 %}
@@ -42,7 +37,7 @@ permalink: /opinion/
 
 {% assign columnas = site.columnas | sort: "date" | reverse %}
 {% if columnas.size > 0 %}
-<div class="wrap">
+<div class="wrap opinion">
 <section class="feed-section">
 <p class="side-module-title" style="margin-bottom:4px;">Columnas</p>
 <div class="grid">
