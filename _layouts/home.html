@@ -39,7 +39,7 @@ Fotografía ilustrativa<br>{{ lead.foto_descripcion | default: lead.ayuntamiento
 {% if lead.cita %}<blockquote>{{ lead.cita }}</blockquote>{% endif %}
 <div class="meta-row">
 <span class="mono" style="color:var(--muted);">{% include fecha.html d=lead.date corto=true %}</span>
-<span class="read-more">Leer ficha completa →</span>
+<span class="read-more">Leer noticia completa →</span>
 </div>
 </div>
 </div>
@@ -66,6 +66,7 @@ Fotografía ilustrativa<br>{{ ficha.foto_descripcion | default: ficha.ayuntamien
 <div class="card-body">
 <p class="kicker {{ kclass2 }}">{{ ficha.ayuntamiento }} <span class="topic">· {{ ficha.tema }}</span></p>
 <h3>{{ ficha.title }}</h3>
+<span class="read-more">Leer noticia completa →</span>
 <span class="date mono">{% include fecha.html d=ficha.date corto=true %}</span>
 </div>
 </a>
